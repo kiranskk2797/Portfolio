@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirankumar S - Product Management Portfolio</title>
+<meta name="description" content="Product management portfolio of Kirankumar S: three projects traced from problem to what is still unproven.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F6F7;
+    --ink: #12181F;
+    --muted: #4D5964;
+    --rule: #D3D8DD;
+    --blue: #2D5BFF;
+    --teal: #0C8F7A;
+    --amber: #B87400;
+    --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+    --text: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0F151B;
+      --ink: #EEF1F3;
+      --muted: #9AA7B2;
+      --rule: #27313A;
+      --blue: #7C9BFF;
+      --teal: #2FD1B6;
+      --amber: #F0B44A;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
+  .skip:focus { left: 0; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; font-family: var(--display); font-weight: 600; font-size: 1rem; }
+  .top a { text-decoration: none; }
+  .top nav { display: flex; gap: 1.5rem; }
+  .top nav a:hover { text-decoration: underline; }
+
+  /* hero */
+  .hero { padding-top: clamp(2rem, 7vw, 5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .role { margin: 0 0 0.5rem; font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--muted); }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-stretch: 72%;
+    font-size: clamp(3.4rem, 15vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+  }
+  .lede { max-width: 38rem; margin: 1.75rem 0 0; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; }
+  .mapnote { margin: 3rem 0 0.75rem; font-family: var(--display); font-weight: 600; font-size: 1rem; }
+  .legend { margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--muted); }
+
+  /* lifecycle map and rails */
+  .map {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, 12rem) repeat(9, minmax(4.4rem, 1fr));
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .colhead { font-family: var(--display); font-weight: 500; font-size: 0.85rem; color: var(--muted); text-align: center; padding-bottom: 0.25rem; }
+  .rowlabel {
+    align-self: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    padding-left: 0.75rem;
+    border-left: 6px solid var(--hue);
+  }
+  .rowlabel:hover { text-decoration: underline; }
+  .map .lab { display: none; }
+  .map .stop { height: 3.25rem; }
+
+  .stop { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; }
+  .stop:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .track { position: relative; display: grid; place-items: center; height: 3.25rem; }
+  .track::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 5px;
+    transform: translateY(-50%);
+    background: var(--hue);
+  }
+  .stop.first .track::before { left: 50%; }
+  .stop.last .track::before { right: 50%; }
+  .stop.next .track::before { opacity: 0.3; }
+  .dot {
+    position: relative;
+    width: 1.25rem; height: 1.25rem;
+    border-radius: 50%;
+    background: var(--hue);
+  }
+  .stop.next .dot { background: var(--paper); box-shadow: inset 0 0 0 4px var(--hue); }
+  .stop[aria-pressed="true"] .dot { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .stop:hover .dot { transform: scale(1.15); }
+  .lab { font-family: var(--display); font-weight: 500; font-size: 0.9rem; text-align: center; padding-top: 0.15rem; }
+  .stop.next .lab { color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .map .dot { animation: pop 0.45s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 80ms + var(--row, 0) * 220ms); }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    .dot { transition: transform 0.15s; }
+  }
+
+  /* case studies */
+  .case { padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--rule); }
+  .case-head { max-width: 46rem; }
+  .kicker { margin: 0 0 0.6rem; font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--muted); }
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 750;
+    font-stretch: 82%;
+    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .sum { margin: 1.25rem 0 0; font-size: 1.3rem; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; list-style: none; margin: 1.25rem 0 0; padding: 0; font-family: var(--display); font-weight: 500; font-size: 0.95rem; color: var(--muted); }
+  .tags li { padding-left: 0.9rem; position: relative; }
+  .tags li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem; background: var(--hue); }
+  .case .rail {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(4.8rem, 1fr));
+    overflow-x: auto;
+    margin-top: 2.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .panel { margin-top: 1rem; max-width: 46rem; border-left: 6px solid var(--hue); padding: 0.1rem 0 0.1rem 1.1rem; min-height: 6.5rem; }
+  .panel p { margin: 0.35rem 0 0; }
+  .panel .ph { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+  .panel .state { font-weight: 500; font-size: 0.95rem; color: var(--muted); margin-left: 0.5rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2.5rem 4rem; margin-top: 3rem; }
+  h3 { margin: 0 0 0.75rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+  .cols ul { margin: 0; padding-left: 1.1rem; }
+  .cols li { margin-bottom: 0.7rem; max-width: 36rem; }
+  .cols li::marker { color: var(--hue); }
+  .limit { margin: 2rem 0 0; max-width: 46rem; padding: 0.9rem 1.1rem; border: 1px solid var(--rule); font-size: 1rem; color: var(--muted); }
+  .limit b { color: var(--ink); font-family: var(--display); font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; list-style: none; margin: 2rem 0 0; padding: 0; font-family: var(--display); font-weight: 600; }
+
+  /* about and contact */
+  .about, .contact { border-top: 1px solid var(--rule); padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 3rem 4rem; margin-top: 2rem; }
+  .about p { margin: 0 0 1rem; max-width: 36rem; }
+  dl { margin: 0; }
+  dt { font-family: var(--display); font-weight: 700; margin-top: 1.1rem; }
+  dt:first-child { margin-top: 0; }
+  dt span { font-weight: 500; color: var(--muted); margin-left: 0.4rem; }
+  dd { margin: 0.1rem 0 0; max-width: 36rem; }
+  .contact .big { margin: 1.25rem 0 0; font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: clamp(1.6rem, 5vw, 3rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .contact ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-family: var(--display); font-weight: 600; }
+  footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="wrap top">
+  <a href="#top">Kirankumar S</a>
+  <nav aria-label="Primary">
+    <a href="#work">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="name">
+    <p class="role">Aspiring Associate Product Manager</p>
+    <h1 id="name">Kirankumar S</h1>
+    <p class="lede">I come from data analytics and marketing, and I am learning product by building it. Three projects below, each traced from problem to what is still unproven.</p>
+
+    <p class="mapnote">Three projects, nine lifecycle stops each</p>
+    <div class="map" id="map" role="group" aria-label="Lifecycle progress of the three projects"></div>
+    <p class="legend">A filled stop is done. A hollow stop is next. Select any stop to read it.</p>
+    <noscript><p class="legend">Turn on JavaScript to see the lifecycle tracks. The project write-ups below still work.</p></noscript>
+  </section>
+
+  <div id="work">
+
+  <!-- ============ FIREFLIES ============ -->
+  <article class="case" id="fireflies" style="--hue: var(--blue)">
+    <div class="wrap">
+      <div class="case-head">
+        <p class="kicker">Capstone case study, AI-First Product Management Launchpad</p>
+        <h2>Fireflies.ai: from meeting notes to closed commitments</h2>
+        <p class="sum">A product study of an AI meeting-notes tool, asking one question: where do commitments made in a meeting lose their owner or stall before they are resolved?</p>
+        <ul class="tags">
+          <li>User research</li>
+          <li>RICE prioritization</li>
+          <li>PRD</li>
+          <li>Product analytics</li>
+          <li>Prototyping</li>
+        </ul>
+      </div>
+
+      <div class="rail" data-rail="fireflies" role="group" aria-label="Fireflies.ai lifecycle"></div>
+      <div class="panel" data-panel="fireflies" aria-live="polite"></div>
+
+      <div class="cols">
+        <section>
+          <h3>What I did</h3>
+          <ul>
+            <li>Analyzed 15 interview-tracker records to see how meeting workflows fragment and where ownership and resolution of commitments break down.</li>
+            <li>Scored 12 product concepts with RICE-inspired scoring to decide what goes into the MVP.</li>
+            <li>Wrote the MVP requirements and a PRD, and defined a 14-day resolution metric.</li>
+            <li>Built an interactive prototype of the MVP flow.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Decisions I made</h3>
+          <ul>
+            <li>Success is a commitment resolved within 14 days, not a note captured. The metric follows the problem.</li>
+            <li>The MVP was chosen from 12 concepts using RICE-inspired scores, not by preference.</li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="limit"><b>Limits.</b> The research rests on 15 records, so the findings are directional. Testing the prototype with users is the next step.</p>
+
+      <ul class="links">
+        <li><a data-link="firefliesPrototype">Open the prototype</a></li>
+        <li><a data-link="firefliesRepo">View the code</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ PROGYLLS ============ -->
+  <article class="case" id="progylls" style="--hue: var(--teal)">
+    <div class="wrap">
+      <div class="case-head">
+        <p class="kicker">Self-initiated product prototype</p>
+        <h2>ProGylls: a gym for product skills</h2>
+        <p class="sum">A practice-first learning app for aspiring product managers. Read a short pre-read, drill the skill, then rehearse on a realistic case and get structured feedback.</p>
+        <ul class="tags">
+          <li>Product design</li>
+          <li>Learning journeys</li>
+          <li>Prototyping</li>
+          <li>React</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="rail" data-rail="progylls" role="group" aria-label="ProGylls lifecycle"></div>
+      <div class="panel" data-panel="progylls" aria-live="polite"></div>
+
+      <div class="cols">
+        <section>
+          <h3>What is inside</h3>
+          <ul>
+            <li><b>Pre-Reads</b> teach a topic from a PM syllabus library.</li>
+            <li><b>Quick Drills</b> take 30 seconds to 3 minutes: recall, identify, apply, diagnose and choose.</li>
+            <li><b>Gym Room</b> applies the skill: case studies, product teardowns, data challenges, product decisions, product building and simulations.</li>
+            <li>Topics are grouped into units that end in a checkpoint, and the checkpoint unlocks the next unit.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Decisions I made</h3>
+          <ul>
+            <li>Practice is gated behind learning. A Quick Drill stays locked until its Pre-Read is marked done.</li>
+            <li>Difficulty changes the case, not the support. Harder levels add complexity and noisier evidence; scaffolding and grading strictness stay the same.</li>
+            <li>The running cost sits in one place. Pre-Reads, Quick Drills and checkpoints are static, so API cost is concentrated in the AI coach feedback on Gym Room attempts.</li>
+            <li>New Gym Rooms are on hold for now.</li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="limit"><b>Limits.</b> The research stage is still open, and validation with real learners starts with a pilot.</p>
+
+      <ul class="links">
+        <li><a data-link="progyllsDemo">Open the live demo</a></li>
+        <li><a data-link="progyllsRepo">View the code</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ============ AI SUPPORT OPS ============ -->
+  <article class="case" id="supportops" style="--hue: var(--amber)">
+    <div class="wrap">
+      <div class="case-head">
+        <p class="kicker">Course project</p>
+        <h2>AI Support Ops Assistant</h2>
+        <p class="sum">Deciding where AI actually helps a B2B SaaS support team: which tasks become a Skill, which become an agent, and which should be neither. Then building and testing five pieces of it.</p>
+        <ul class="tags">
+          <li>AI Skills</li>
+          <li>AI agents</li>
+          <li>Workflow automation</li>
+          <li>Python</li>
+        </ul>
+      </div>
+
+      <div class="rail" data-rail="supportops" role="group" aria-label="AI Support Ops Assistant lifecycle"></div>
+      <div class="panel" data-panel="supportops" aria-live="polite"></div>
+
+      <div class="cols">
+        <section>
+          <h3>What I did</h3>
+          <ul>
+            <li>Made a Skill, Agent or Neither call for five support tasks: ticket classification, response drafting, customer retention analysis, QA reviews and bug triage.</li>
+            <li>Built 3 AI Skills and 2 agent definitions, each as a standalone component, in Python.</li>
+            <li>Validated all 5 components with automated checks on mock support data.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Decisions I made</h3>
+          <ul>
+            <li>Every task got an explicit Skill, Agent or Neither decision.</li>
+            <li>Each component was built to stand alone and checked on its own.</li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="limit"><b>Limits.</b> Everything was tested on mock data, not real tickets, so the results show the components work, not how well they perform in a live support queue.</p>
+
+      <ul class="links">
+        <li><a data-link="supportOpsRepo">View the code</a></li>
+      </ul>
+    </div>
+  </article>
+
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">Before product</h2>
+    <div class="about-grid">
+      <div>
+        <p>I started in civil engineering (B.E., VTU), moved into an MBA in marketing and logistics and supply chain management at Acharya Bangalore Business School, and spent my internships in analytics and marketing.</p>
+        <p>Product management is where I want to use that analytical habit: find the real question in the data, then decide what to build.</p>
+        <p><b>Skills.</b> Product: discovery, user research, problem framing, PRDs, RICE prioritization, user journeys, KPI definition, prototyping. Data: SQL, Python, Advanced Excel, Power BI, Tableau. Build: React, Vite, Git, GitHub.</p>
+        <p><b>Certification.</b> AI-First Product Management Launchpad, Airtribe, 2026.</p>
+        <p><b>Looking for.</b> Associate Product Manager and AI Product Manager roles in Bengaluru, Hyderabad or remote. Available to join immediately.</p>
+      </div>
+      <dl>
+        <dt>Marketing Intern, Raho Hospitalities <span>Nov 2025 - Jan 2026</span></dt>
+        <dd>Audited listings across Airbnb, Booking.com, MakeMyTrip and Agoda, and ran competitor and pricing analysis.</dd>
+        <dt>Data Analyst Intern, NikhilGuru Consulting Service LLP <span>Mar - Oct 2025</span></dt>
+        <dd>Analyzed e-commerce and automotive sales data with SQL, Excel and Power BI, and built dashboards and KPI reports.</dd>
+        <dt>Data Analyst Intern, KultureHire <span>Oct 2023 - Feb 2024</span></dt>
+        <dd>Analyzed survey data from 3,181 respondents across 12 countries on Gen Z career aspirations and workplace preferences.</dd>
+        <dt>Marketing Intern, MicroVillage Communications <span>Jul - Sep 2023</span></dt>
+        <dd>Supported market research and campaign coordination.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="wrap contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let's talk</h2>
+    <p class="big"><a data-link="email">kiranskk921@gmail.com</a></p>
+    <ul>
+      <li><a data-link="linkedin">LinkedIn</a></li>
+      <li><a data-link="github">GitHub</a></li>
+      <li><a data-link="resume">Resume (PDF)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Kirankumar S, Bengaluru, India.</p>
+</footer>
+
+<script>
+  /* ---------- 1. Your links. Fill these in; any empty link is hidden automatically. ---------- */
+  const LINKS = {
+    email: "kiranskk921@gmail.com",
+    linkedin: "https://www.linkedin.com/in/kirankumar-s-b3ab12228",
+    github: "",              // e.g. "https://github.com/your-username"
+    resume: "",              // e.g. "resume.pdf" (upload the file next to this page)
+    firefliesPrototype: "",  // prototype URL
+    firefliesRepo: "",       // GitHub repo URL
+    progyllsDemo: "",        // live demo URL
+    progyllsRepo: "",        // GitHub repo URL
+    supportOpsRepo: ""       // GitHub repo URL
+  };
+
+  /* ---------- 2. Stage notes. Edit the text, or change "done" / "next" as the work moves. ---------- */
+  const STAGES = ["Problem", "Research", "Define", "Prioritize", "Design", "Build", "Validate", "Measure", "Iterate"];
+  const CASES = {
+    fireflies: {
+      name: "Fireflies.ai",
+      stops: [
+        ["done", "Where do commitments made in meetings lose their owner or stall before they are resolved? The case study starts from that question."],
+        ["done", "Analyzed 15 interview-tracker records on how meeting workflows fragment and where ownership and resolution of commitments break down. A small sample, so the findings are directional."],
+        ["done", "Wrote the MVP requirements and a PRD built around closing commitments, not only capturing them."],
+        ["done", "Scored 12 product concepts with RICE-inspired scoring to choose what goes into the MVP."],
+        ["done", "Mapped the user journey from a commitment made in a meeting to that commitment resolved."],
+        ["done", "Built an interactive prototype of the MVP flow."],
+        ["next", "Next: walk five people who attend many meetings through the prototype and record where they get stuck."],
+        ["next", "The success metric is defined: the share of commitments resolved within 14 days. The baseline and the target are still to be set."],
+        ["next", "Next: use the walkthrough results to cut or reorder MVP features."]
+      ]
+    },
+    progylls: {
+      name: "ProGylls",
+      stops: [
+        ["done", "Aspiring PMs read frameworks but get little practice making realistic product decisions or getting structured feedback on them."],
+        ["next", "Next: interview aspiring PMs about how they practice today, and compare competing learning products."],
+        ["done", "Split the product into three pillars: Pre-Reads to learn, Quick Drills to practice in 30 seconds to 3 minutes, and Gym Room to apply skills on longer cases. Defined skill-based journeys, assessments and progression rules."],
+        ["done", "Chose difficulty levels that change case complexity and evidence noise rather than support or grading strictness, and put new Gym Rooms on hold for now."],
+        ["done", "A landing hub with one entry per pillar, units that end in a checkpoint, and an AI coach persona named Chitti."],
+        ["done", "Built a React prototype with Pre-Reads, Quick Drills, Gym Room exercises and case simulations. Drills unlock only after the matching Pre-Read is marked done."],
+        ["next", "Next: run a pilot with real learners and watch where they drop off."],
+        ["next", "Planned measures: Pre-Read to Quick Drill conversion, drills completed per week, Gym Room attempts per learner, and AI cost per attempt."],
+        ["next", "Next: fix the biggest drop-off from the pilot, then decide which new Gym Rooms to open."]
+      ]
+    },
+    supportops: {
+      name: "AI Support Ops Assistant",
+      stops: [
+        ["done", "Which parts of B2B SaaS support work should be an AI Skill, which an agent, and which should be neither?"],
+        ["next", "Next: check the choices against how a real support team works."],
+        ["done", "Made a Skill, Agent or Neither call for five tasks: ticket classification, response drafting, customer retention analysis, QA reviews and bug triage."],
+        ["next", "Next: rank the five workflows by impact, risk of a wrong output and build effort."],
+        ["done", "Designed 3 AI Skills and 2 agent definitions."],
+        ["done", "Built the 3 Skills and 2 agent definitions as standalone components in Python."],
+        ["done", "Validated all 5 components with automated checks on mock support data, not real tickets."],
+        ["next", "Next: define accuracy and time-saved measures for each task."],
+        ["next", "Next: run the components on an anonymized real ticket export and fix the most common failure."]
+      ]
+    }
+  };
+
+  /* ---------- 3. Page behaviour. No need to edit below. ---------- */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // links
+    document.querySelectorAll("[data-link]").forEach(function (a) {
+      var key = a.getAttribute("data-link");
+      var url = LINKS[key];
+      var holder = a.closest("li") || a;
+      if (!url) { holder.hidden = true; return; }
+      a.href = key === "email" ? "mailto:" + url : url;
+      if (key !== "email" && /^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+    });
+
+    function stop(id, i, withLabel) {
+      var s = CASES[id].stops[i];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "stop " + s[0] + (i === 0 ? " first" : "") + (i === STAGES.length - 1 ? " last" : "");
+      b.style.setProperty("--i", i);
+      b.dataset.case = id;
+      b.dataset.stage = i;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", CASES[id].name + ", " + STAGES[i] + ", " + (s[0] === "done" ? "done" : "next"));
+      b.innerHTML = '<span class="track"><span class="dot"></span></span>' + (withLabel ? '<span class="lab">' + STAGES[i] + '</span>' : "");
+      return b;
+    }
+
+    function select(id, i) {
+      var s = CASES[id].stops[i];
+      document.querySelectorAll('.stop[data-case="' + id + '"]').forEach(function (b) {
+        b.setAttribute("aria-pressed", Number(b.dataset.stage) === i ? "true" : "false");
+      });
+      var panel = document.querySelector('[data-panel="' + id + '"]');
+      if (panel) {
+        panel.innerHTML = '<p class="ph">' + STAGES[i] + '<span class="state">' + (s[0] === "done" ? "Done" : "Next") + "</span></p><p>" + s[1] + "</p>";
+      }
+    }
+
+    // hero map
+    var map = document.getElementById("map");
+    map.appendChild(document.createElement("span"));
+    STAGES.forEach(function (name) {
+      var h = document.createElement("span");
+      h.className = "colhead";
+      h.textContent = name;
+      map.appendChild(h);
+    });
+    Object.keys(CASES).forEach(function (id, row) {
+      var label = document.createElement("a");
+      label.className = "rowlabel";
+      label.href = "#" + id;
+      label.style.setProperty("--hue", document.getElementById(id).style.getPropertyValue("--hue"));
+      label.textContent = CASES[id].name;
+      map.appendChild(label);
+      for (var i = 0; i < STAGES.length; i++) {
+        var b = stop(id, i, false);
+        b.style.setProperty("--hue", label.style.getPropertyValue("--hue"));
+        b.style.setProperty("--row", row);
+        b.addEventListener("click", (function (id, i) {
+          return function () {
+            select(id, i);
+            document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          };
+        })(id, i));
+        map.appendChild(b);
+      }
+    });
+
+    // case rails
+    Object.keys(CASES).forEach(function (id) {
+      var rail = document.querySelector('[data-rail="' + id + '"]');
+      for (var i = 0; i < STAGES.length; i++) {
+        var b = stop(id, i, true);
+        b.addEventListener("click", (function (id, i) { return function () { select(id, i); }; })(id, i));
+        rail.appendChild(b);
+      }
+      select(id, 0);
+    });
+  })();
+</script>
+</body>
+</html>

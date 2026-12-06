@@ -3,34 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kirankumar S — Aspiring Product Manager Portfolio</title>
-  <meta name="description" content="Product management portfolio of Kirankumar S — Aspiring Product Manager, Product Intern, and Associate Product Manager candidate based in Bengaluru, India.">
+  <title>Kirankumar S — Product Management Portfolio</title>
+  <meta name="description" content="Product management portfolio of Kirankumar S — Aspiring Product Manager, Product Intern, and Associate Product Manager candidate in Bengaluru, India.">
   <style>
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS
+       Editorial palette: Warm off-white, deep forest green, lime, warm orange
+       ========================================================================== */
     :root {
       --bg: #F7F7F2;
+      --bg-subtle: #EFEFE7;
       --surface: #FFFFFF;
-      --surface-tint: #EFEFE7;
       --forest: #123C2D;
-      --forest-deep: #0D2D21;
-      --forest-muted: #245241;
+      --forest-deep: #0B281E;
+      --forest-soft: #1E5440;
       --lime: #D6F55A;
-      --lime-hover: #C8EA45;
+      --lime-hover: #C6E93E;
       --orange: #F06C45;
-      --orange-text: #AE3F1E;
-      --ink: #12261F;
-      --ink-muted: #43574F;
-      --border: rgba(18, 60, 45, 0.13);
+      --orange-ink: #A83A18; /* WCAG AA+ on light backgrounds */
+      --ink: #12231D;
+      --ink-muted: #465B53;
+      --ink-faint: #62756E;
+      --border: rgba(18, 60, 45, 0.12);
       --border-strong: rgba(18, 60, 45, 0.24);
-      --shadow-sm: 0 2px 10px rgba(18, 60, 45, 0.05);
-      --shadow-md: 0 10px 30px rgba(18, 60, 45, 0.08);
+      --shadow-xs: 0 1px 2px rgba(18, 60, 45, 0.04);
+      --shadow-sm: 0 4px 14px rgba(18, 60, 45, 0.05), 0 1px 3px rgba(18, 60, 45, 0.04);
+      --shadow-md: 0 14px 36px rgba(18, 60, 45, 0.08), 0 2px 8px rgba(18, 60, 45, 0.04);
+      --shadow-lg: 0 22px 50px rgba(11, 40, 30, 0.16);
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 24px;
-      --max-w: 1140px;
+      --radius-pill: 999px;
+      --max-w: 1160px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* ==========================================================================
+       BASE & ACCESSIBILITY
+       ========================================================================== */
     *,
     *::before,
     *::after {
@@ -42,18 +54,6 @@
       scroll-padding-top: 5.5rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
     body {
       margin: 0;
       background-color: var(--bg);
@@ -63,6 +63,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
     img,
@@ -78,7 +79,7 @@
     :focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 3px;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .skip-link {
@@ -86,10 +87,10 @@
       left: -9999px;
       top: 0.75rem;
       z-index: 1000;
-      padding: 0.65rem 1rem;
+      padding: 0.7rem 1.1rem;
       background: var(--forest);
       color: #FFFFFF;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       border-radius: var(--radius-sm);
     }
@@ -98,24 +99,73 @@
       left: 0.75rem;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
       margin-inline: auto;
-      padding-inline: clamp(1.125rem, 3.5vw, 2.5rem);
+      padding-inline: clamp(1.125rem, 3.8vw, 2.5rem);
     }
 
-    /* Typography helpers */
+    /* Scroll reveal animations (progressive enhancement) */
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .js-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & SECTION STRUCTURE
+       ========================================================================== */
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      margin: 0 0 0.9rem;
-      font-size: 0.78rem;
+      gap: 0.55rem;
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--forest-muted);
+      color: var(--forest-soft);
     }
 
     .eyebrow::before {
@@ -128,78 +178,96 @@
     }
 
     .section {
-      padding-block: clamp(3.5rem, 7vw, 5.75rem);
+      padding-block: clamp(3.75rem, 7.5vw, 6.25rem);
+      position: relative;
     }
 
-    .section-header {
+    .section--bordered {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .section-head-main {
       max-width: 720px;
-      margin-bottom: clamp(2rem, 4vw, 3rem);
     }
 
     .section-title {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: var(--forest);
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       font-weight: 800;
+      color: var(--forest);
     }
 
     .section-lead {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--ink-muted);
+      max-width: 62ch;
     }
 
-    /* Sticky Navigation */
+    /* ==========================================================================
+       STICKY FROSTED NAVIGATION (HAMBURGER-FREE RESPONSIVE)
+       ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 247, 242, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(247, 247, 242, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-bar {
+    .nav-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding-block: 0.9rem;
+      padding-block: 0.85rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--forest);
       font-weight: 800;
       font-size: 1.02rem;
       letter-spacing: -0.02em;
-      color: var(--forest);
-      text-decoration: none;
     }
 
-    .brand-mark {
+    .brand-monogram {
       display: inline-grid;
       place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--forest);
       color: var(--lime);
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-xs);
     }
 
     .nav-list {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.25rem 0.35rem;
+      gap: 0.25rem;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -207,8 +275,8 @@
 
     .nav-link {
       display: inline-block;
-      padding: 0.42rem 0.72rem;
-      border-radius: 999px;
+      padding: 0.44rem 0.78rem;
+      border-radius: var(--radius-pill);
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink-muted);
@@ -226,21 +294,23 @@
       background: var(--lime);
     }
 
-    /* Buttons */
-    .btn-group {
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
       align-items: center;
+      gap: 0.75rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.78rem 1.25rem;
-      border-radius: 999px;
+      gap: 0.5rem;
+      padding: 0.82rem 1.35rem;
+      border-radius: var(--radius-pill);
       font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.2;
@@ -248,11 +318,15 @@
       border: 1.5px solid transparent;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
     }
 
     .btn-primary {
@@ -263,12 +337,14 @@
 
     .btn-primary:hover {
       background: var(--forest-deep);
+      box-shadow: var(--shadow-md);
     }
 
     .btn-lime {
       background: var(--lime);
       color: var(--forest);
       border-color: var(--lime);
+      box-shadow: var(--shadow-xs);
     }
 
     .btn-lime:hover {
@@ -280,51 +356,56 @@
       background: var(--surface);
       color: var(--forest);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
     }
 
     .btn-secondary:hover {
+      background: var(--bg-subtle);
       border-color: var(--forest);
-      background: var(--surface-tint);
     }
 
-    .btn-dark-outline {
-      background: transparent;
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.06);
       color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
-    .btn-dark-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.14);
       border-color: #FFFFFF;
     }
 
-    /* Hero */
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
     .hero {
-      padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.75rem);
+      padding-block: clamp(3.25rem, 7.5vw, 6rem) clamp(3.25rem, 6.5vw, 5.25rem);
+      background-image: radial-gradient(rgba(18, 60, 45, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.85fr);
-      gap: clamp(1.75rem, 4vw, 3.5rem);
+      grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.88fr);
+      gap: clamp(2rem, 4.5vw, 3.75rem);
       align-items: start;
     }
 
     .hero-title {
-      margin: 0 0 1.25rem;
-      font-size: clamp(2.2rem, 5.2vw, 3.75rem);
-      line-height: 1.07;
-      letter-spacing: -0.035em;
+      margin: 0 0 1.35rem;
+      font-size: clamp(2.35rem, 5.4vw, 3.95rem);
+      line-height: 1.05;
+      letter-spacing: -0.038em;
       font-weight: 850;
       color: var(--forest);
     }
 
     .hero-subtitle {
-      margin: 0 0 2rem;
-      max-width: 60ch;
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      line-height: 1.6;
+      margin: 0 0 2.15rem;
+      max-width: 58ch;
+      font-size: clamp(1.06rem, 1.8vw, 1.22rem);
+      line-height: 1.62;
       color: var(--ink-muted);
     }
 
@@ -334,17 +415,17 @@
       gap: 1.15rem;
     }
 
-    .evidence-note {
+    .evidence-banner {
       background: var(--forest);
-      color: #F7F7F2;
+      color: #FFFFFF;
       border-radius: var(--radius-lg);
-      padding: 1.65rem;
-      box-shadow: var(--shadow-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
     }
 
-    .evidence-note::after {
+    .evidence-banner::before {
       content: "";
       position: absolute;
       top: 0;
@@ -354,150 +435,190 @@
       background: linear-gradient(90deg, var(--lime) 0%, var(--orange) 100%);
     }
 
-    .evidence-note-label {
-      display: inline-block;
-      margin-bottom: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
+    .evidence-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: var(--radius-pill);
       background: rgba(214, 245, 90, 0.16);
       color: var(--lime);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .evidence-note p {
+    .evidence-banner p {
       margin: 0;
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       line-height: 1.55;
       font-weight: 600;
-      color: #FFFFFF;
+      color: #F7F7F2;
     }
 
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .profile-top {
       display: flex;
       align-items: center;
       gap: 1rem;
-      box-shadow: var(--shadow-sm);
     }
 
     .avatar-placeholder {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      background: var(--surface-tint);
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
       border: 1.5px dashed var(--border-strong);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       color: var(--forest);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
       font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.04em;
-    }
-
-    .profile-meta {
-      min-width: 0;
     }
 
     .profile-name {
       margin: 0;
+      font-size: 1.05rem;
       font-weight: 800;
-      font-size: 1rem;
       color: var(--forest);
     }
 
-    .profile-role {
-      margin: 0.15rem 0 0;
+    .profile-title {
+      margin: 0.2rem 0 0;
       font-size: 0.85rem;
       line-height: 1.4;
       color: var(--ink-muted);
     }
 
-    .placeholder-hint {
-      display: inline-block;
-      margin-top: 0.35rem;
-      font-size: 0.74rem;
-      color: var(--orange-text);
-      font-weight: 600;
+    .profile-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.85rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
     }
 
-    /* About */
+    .placeholder-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(240, 108, 69, 0.11);
+      color: var(--orange-ink);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    .resume-placeholder-link {
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: underline;
+      text-decoration-color: rgba(18, 60, 45, 0.35);
+      text-underline-offset: 3px;
+    }
+
+    .resume-placeholder-link:hover {
+      color: var(--orange-ink);
+      text-decoration-color: var(--orange);
+    }
+
+    /* ==========================================================================
+       ABOUT SECTION
+       ========================================================================== */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
       gap: 1.75rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     .about-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: clamp(1.6rem, 3.5vw, 2.5rem);
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .about-card p {
       margin: 0;
-      font-size: 1.1rem;
-      line-height: 1.72;
+      font-size: clamp(1.06rem, 1.6vw, 1.18rem);
+      line-height: 1.75;
       color: var(--ink);
     }
 
-    .quick-facts {
+    .meta-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 1.6rem;
       box-shadow: var(--shadow-sm);
     }
 
-    .quick-facts h3 {
-      margin: 0 0 1rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.11em;
+    .meta-panel-title {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--forest-muted);
+      color: var(--forest-soft);
     }
 
-    .facts-list {
+    .meta-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
-    .facts-list li {
-      padding-bottom: 0.85rem;
+    .meta-list li {
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
     }
 
-    .facts-list li:last-child {
+    .meta-list li:last-child {
       padding-bottom: 0;
       border-bottom: none;
     }
 
-    .fact-label {
+    .meta-key {
       display: block;
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 0.15rem;
+      color: var(--ink-faint);
+      margin-bottom: 0.18rem;
     }
 
-    .fact-value {
+    .meta-val {
+      font-size: 0.94rem;
+      font-weight: 650;
       color: var(--forest);
-      font-weight: 600;
       word-break: break-word;
     }
 
@@ -505,32 +626,34 @@
       color: var(--forest);
       font-weight: 700;
       text-decoration: underline;
-      text-decoration-color: rgba(18, 60, 45, 0.35);
+      text-decoration-color: rgba(18, 60, 45, 0.32);
       text-underline-offset: 3px;
       transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
 
     .inline-link:hover {
-      color: var(--orange-text);
+      color: var(--orange-ink);
       text-decoration-color: var(--orange);
     }
 
-    /* Experience Timeline */
+    /* ==========================================================================
+       EXPERIENCE TIMELINE
+       ========================================================================== */
     .timeline {
       position: relative;
       display: grid;
       gap: 1.35rem;
-      padding-left: 1.5rem;
+      padding-left: 1.75rem;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 5px;
-      top: 0.65rem;
-      bottom: 0.65rem;
+      left: 6px;
+      top: 0.85rem;
+      bottom: 0.85rem;
       width: 2px;
-      background: var(--border-strong);
+      background: linear-gradient(180deg, var(--orange) 0%, var(--border-strong) 25%, var(--border-strong) 100%);
     }
 
     .timeline-card {
@@ -538,18 +661,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.35rem, 3vw, 1.9rem);
+      padding: clamp(1.4rem, 3vw, 2rem);
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
     }
 
     .timeline-card::before {
       content: "";
       position: absolute;
-      left: -1.5rem;
-      top: 1.7rem;
-      width: 12px;
-      height: 12px;
+      left: -1.75rem;
+      top: 1.75rem;
+      width: 14px;
+      height: 14px;
       border-radius: 999px;
       background: var(--forest);
       border: 3px solid var(--bg);
@@ -564,37 +687,39 @@
     .timeline-card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
-    .timeline-top {
+    .timeline-header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: baseline;
-      gap: 0.45rem 1.25rem;
-      margin-bottom: 0.85rem;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      margin-bottom: 0.9rem;
     }
 
     .timeline-role {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       line-height: 1.3;
-      color: var(--forest);
       font-weight: 800;
+      color: var(--forest);
     }
 
-    .timeline-company {
+    .timeline-org {
       font-weight: 600;
       color: var(--ink-muted);
     }
 
-    .timeline-meta {
+    .timeline-date {
       display: inline-flex;
       align-items: center;
-      padding: 0.28rem 0.72rem;
-      border-radius: 999px;
-      background: var(--surface-tint);
-      font-size: 0.82rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--forest);
     }
@@ -603,7 +728,7 @@
       margin: 0;
       padding-left: 1.15rem;
       display: grid;
-      gap: 0.48rem;
+      gap: 0.5rem;
       color: var(--ink);
       font-size: 0.96rem;
     }
@@ -612,65 +737,115 @@
       color: var(--orange);
     }
 
-    /* Featured Work */
+    /* ==========================================================================
+       FEATURED WORK & FILTER PILLS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--lime);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
     .projects-stack {
       display: grid;
-      gap: 1.75rem;
+      gap: 1.85rem;
     }
 
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3.4vw, 2.4rem);
+      padding: clamp(1.5rem, 3.6vw, 2.5rem);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .project-card[hidden] {
+      display: none;
     }
 
     .project-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
       border-color: var(--border-strong);
     }
 
-    .project-card--featured {
-      border-color: rgba(18, 60, 45, 0.28);
-      box-shadow: 0 12px 34px rgba(18, 60, 45, 0.09);
+    .project-card--flagship {
+      border-color: rgba(18, 60, 45, 0.3);
+      box-shadow: 0 14px 38px rgba(18, 60, 45, 0.09);
       position: relative;
+      overflow: hidden;
     }
 
-    .project-card--featured::before {
+    .project-card--flagship::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 2rem;
-      right: 2rem;
-      height: 4px;
-      border-radius: 0 0 6px 6px;
-      background: linear-gradient(90deg, var(--forest) 0%, var(--orange) 100%);
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--forest) 0%, var(--lime) 55%, var(--orange) 100%);
     }
 
-    .project-head {
+    .project-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 0.85rem 1.5rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
     }
 
-    .project-number {
+    .project-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.84rem;
       font-weight: 800;
-      padding: 0.3rem 0.65rem;
-      border-radius: 8px;
+      padding: 0.34rem 0.72rem;
+      border-radius: 9px;
       background: var(--forest);
       color: var(--lime);
       letter-spacing: 0.06em;
     }
 
-    .badge-row {
+    .badge-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
@@ -680,83 +855,162 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 0.72rem;
-      border-radius: 999px;
-      font-size: 0.77rem;
+      padding: 0.3rem 0.76rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
-    .badge-category {
-      background: var(--surface-tint);
+    .badge-cat {
+      background: var(--bg-subtle);
       color: var(--forest);
       border: 1px solid var(--border);
     }
 
-    .badge-type {
-      background: rgba(240, 108, 69, 0.13);
-      color: var(--orange-text);
-      border: 1px solid rgba(240, 108, 69, 0.32);
+    .badge-scope {
+      background: rgba(240, 108, 69, 0.12);
+      color: var(--orange-ink);
+      border: 1px solid rgba(240, 108, 69, 0.3);
     }
 
     .project-title {
       margin: 0 0 0.75rem;
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      color: var(--forest);
+      font-size: clamp(1.4rem, 2.7vw, 1.85rem);
+      line-height: 1.2;
+      letter-spacing: -0.024em;
       font-weight: 800;
+      color: var(--forest);
     }
 
     .project-desc {
-      margin: 0 0 1.25rem;
-      font-size: 1.03rem;
+      margin: 0 0 1.35rem;
+      font-size: 1.04rem;
       color: var(--ink-muted);
       max-width: 72ch;
     }
 
+    /* Evidence & Validation Ledger (Expandable + Callout) */
     .evidence-callout {
-      margin: 1.25rem 0 1.4rem;
-      padding: 0.95rem 1.15rem;
+      margin: 1.35rem 0 1rem;
+      padding: 1rem 1.2rem;
       border-radius: var(--radius-sm);
-      background: #FBF6F1;
-      border: 1px solid rgba(240, 108, 69, 0.32);
+      background: #FCF7F3;
+      border: 1px solid rgba(240, 108, 69, 0.28);
       border-left: 4px solid var(--orange);
       font-size: 0.91rem;
       line-height: 1.55;
       color: var(--ink);
     }
 
-    .evidence-callout strong {
-      color: var(--orange-text);
-      text-transform: uppercase;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
+    .evidence-callout-label {
       display: inline-block;
-      margin-right: 0.4rem;
+      margin-right: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange-ink);
+    }
+
+    .ledger {
+      margin: 0 0 1.45rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .ledger summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.75rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      user-select: none;
+    }
+
+    .ledger summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ledger summary::after {
+      content: "+";
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--orange-ink);
+      transition: transform 0.2s ease;
+    }
+
+    .ledger[open] summary::after {
+      content: "−";
+    }
+
+    .ledger summary:hover {
+      background: rgba(18, 60, 45, 0.04);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      padding: 0.2rem 1.05rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ledger-cell {
+      padding-top: 0.65rem;
+    }
+
+    .ledger-cell-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.2rem;
+    }
+
+    .ledger-cell-val {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .project-links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
-      padding-top: 1.15rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--border);
     }
 
     .resource-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
+      gap: 0.45rem;
+      padding: 0.56rem 1rem;
+      border-radius: var(--radius-pill);
       border: 1.5px solid var(--border-strong);
       background: var(--bg);
       color: var(--forest);
       font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
     }
 
     .resource-link:hover {
@@ -766,34 +1020,31 @@
       transform: translateY(-1px);
     }
 
-    .resource-link .arrow {
-      font-size: 0.95em;
-      line-height: 1;
-    }
-
-    /* Additional Case Studies Grid */
+    /* ==========================================================================
+       ADDITIONAL CASE STUDIES GRID
+       ========================================================================== */
     .case-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.05rem;
     }
 
     .case-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.1rem;
-      padding: 1.35rem 1.4rem;
+      gap: 1.25rem;
+      padding: 1.4rem 1.45rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       text-decoration: none;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .case-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--forest);
       box-shadow: var(--shadow-md);
     }
@@ -807,44 +1058,63 @@
 
     .case-index {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--ink-muted);
+      color: var(--ink-faint);
     }
 
-    .case-format {
+    .case-tag {
+      font-family: var(--font-mono);
       font-size: 0.7rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 6px;
-      background: var(--surface-tint);
+      background: var(--bg-subtle);
       color: var(--forest);
     }
 
     .case-title {
       margin: 0;
-      font-size: 1.03rem;
-      line-height: 1.35;
+      font-size: 1.04rem;
+      line-height: 1.38;
       font-weight: 750;
       color: var(--forest);
     }
 
-    .case-cta {
+    .case-open {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--orange-text);
+      color: var(--orange-ink);
     }
 
-    /* Dark Green Product Approach Section */
+    /* ==========================================================================
+       PRODUCT APPROACH (DISTINCTIVE DARK FOREST GREEN)
+       ========================================================================== */
     .approach-section {
       background: var(--forest);
       color: #F7F7F2;
-      padding-block: clamp(3.75rem, 7vw, 5.75rem);
+      padding-block: clamp(4rem, 8vw, 6.25rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .approach-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(214, 245, 90, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .approach-section .container {
+      position: relative;
+      z-index: 1;
     }
 
     .approach-section .eyebrow {
@@ -859,39 +1129,38 @@
       color: #FFFFFF;
     }
 
-    .approach-section .section-lead {
-      color: rgba(247, 247, 242, 0.82);
-    }
-
     .approach-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.15rem;
+      gap: 1.2rem;
     }
 
-    .approach-step {
+    .approach-card {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: var(--radius-md);
-      padding: 1.5rem;
+      padding: 1.65rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      gap: 1.15rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
     }
 
-    .approach-step:hover {
+    .approach-card:hover {
       background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(214, 245, 90, 0.45);
+      border-color: rgba(214, 245, 90, 0.55);
+      transform: translateY(-3px);
     }
 
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+    .approach-num {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       background: var(--lime);
       color: var(--forest);
       font-family: var(--font-mono);
@@ -899,49 +1168,52 @@
       font-weight: 800;
     }
 
-    .approach-step p {
+    .approach-card p {
       margin: 0;
-      font-size: 1.04rem;
-      line-height: 1.48;
+      font-size: 1.05rem;
+      line-height: 1.5;
       font-weight: 650;
       color: #FFFFFF;
     }
 
-    /* Skills */
-    .skills-grid {
+    /* ==========================================================================
+       SKILLS & EDUCATION
+       ========================================================================== */
+    .two-col-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
+      align-items: stretch;
     }
 
-    .skill-panel {
+    .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3vw, 2rem);
+      padding: clamp(1.5rem, 3.2vw, 2.15rem);
       box-shadow: var(--shadow-sm);
     }
 
-    .skill-panel h3 {
-      margin: 0 0 1.15rem;
-      font-size: 1.15rem;
+    .panel-heading {
+      margin: 0 0 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--forest);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
-    .skill-panel h3::before {
+    .panel-heading::before {
       content: "";
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 3px;
       background: var(--lime);
       border: 1.5px solid var(--forest);
     }
 
-    .skill-tags {
+    .skill-list {
       list-style: none;
       margin: 0;
       padding: 0;
@@ -950,25 +1222,1123 @@
       gap: 0.6rem;
     }
 
-    .skill-tags li {
-      padding: 0.48rem 0.92rem;
-      border-radius: 999px;
+    .skill-list li {
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-pill);
       background: var(--bg);
       border: 1px solid var(--border-strong);
       font-size: 0.9rem;
       font-weight: 650;
       color: var(--forest);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    /* Education & Certification */
-    .edu-grid {
+    .skill-list li:hover {
+      background: var(--lime);
+      border-color: var(--forest);
+    }
+
+    .edu-label {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange-ink);
+    }
+
+    .edu-entry {
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .edu-meta {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .cert-action {
+      margin-top: 1.1rem;
+    }
+
+    /* ==========================================================================
+       CONTACT SECTION & TOAST
+       ========================================================================== */
+    .contact-card {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 3.75rem);
+      box-shadow: var(--shadow-lg);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.88fr);
+      gap: 2.25rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--lime) 100%);
+    }
+
+    .contact-card .eyebrow {
+      color: var(--lime);
+    }
+
+    .contact-card .eyebrow::before {
+      background: var(--orange);
+    }
+
+    .contact-title {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 850;
+      color: #FFFFFF;
+    }
+
+    .contact-copy {
+      margin: 0 0 1.85rem;
+      font-size: 1.06rem;
+      color: rgba(247, 247, 242, 0.86);
+      max-width: 48ch;
+    }
+
+    .contact-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-row-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-row-value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.93rem;
+    }
+
+    .contact-row-value a {
+      color: #FFFFFF;
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.36);
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    .contact-row-value a:hover {
+      color: var(--lime);
+      text-decoration-color: var(--lime);
+    }
+
+    .copy-email-btn {
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .copy-email-btn:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--forest);
+    }
+
+    .copy-email-btn.is-copied {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--forest);
+    }
+
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 200;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--forest-deep);
+      color: var(--lime);
+      border: 1px solid rgba(214, 245, 90, 0.35);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      padding-block: 2.25rem 3.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-disclaimer {
+      margin: 0;
+      max-width: 74ch;
+      line-height: 1.62;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-weight: 750;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding-block: 0.75rem;
+      }
+
+      .nav-list {
+        width: 100%;
+        gap: 0.25rem;
+      }
+
+      .nav-link {
+        padding: 0.38rem 0.65rem;
+        font-size: 0.84rem;
+      }
+
+      .two-col-grid,
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 1.35rem;
+      }
+
+      .timeline-card::before {
+        left: -1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Frosted Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Kirankumar S — Home">
+        <span class="brand-monogram" aria-hidden="true">KS</span>
+        <span>Kirankumar S</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#featured-work">Featured Work</a></li>
+          <li><a class="nav-link" href="#case-studies">Case Studies</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Aspiring Product Manager · Bengaluru, India</p>
+          <h1 id="hero-heading" class="hero-title">Building products with clear thinking, practical experimentation, and honest evidence.</h1>
+          <p class="hero-subtitle">I’m Kirankumar S, a product-focused MBA with hands-on experience in product research, analytics, marketing, prototyping, and KPI definition.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#featured-work">Explore selected work</a>
+            <a class="btn btn-secondary" href="https://github.com/kiranskk2797" target="_blank" rel="noopener noreferrer">View GitHub</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/kirankumar-s-b3ab12228" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside reveal" aria-label="Evidence principle and profile summary">
+          <div class="evidence-banner">
+            <span class="evidence-tag">Evidence Standard</span>
+            <p>I distinguish research findings, product hypotheses, prototype decisions, proposed metrics, and validated outcomes.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="avatar-placeholder" role="img" aria-label="Profile photo placeholder for Kirankumar S">KS</div>
+              <div>
+                <p class="profile-name">Kirankumar S</p>
+                <p class="profile-title">Aspiring Product Manager | Product Intern / Associate Product Manager Candidate</p>
+              </div>
+            </div>
+            <div class="profile-footer">
+              <span class="placeholder-pill">Photo placeholder</span>
+              <a class="resume-placeholder-link" href="#contact" title="Replace href with your hosted résumé PDF link">Résumé download URL (placeholder)</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">About</p>
+            <h2 id="about-heading" class="section-title">Product-focused MBA grounded in discovery, analytics, and execution</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <p>Product-focused MBA with hands-on experience across product research, analytics, and marketing. Experienced in end-to-end product work including user discovery, problem framing, RICE prioritisation, PRDs, interactive prototyping, and success metric definition. Skilled in SQL, Python, Power BI, Excel, React, Git, and GitHub.</p>
+          </div>
+
+          <aside class="meta-panel reveal" aria-label="Candidate snapshot">
+            <h3 class="meta-panel-title">Candidate Details</h3>
+            <ul class="meta-list">
+              <li>
+                <span class="meta-key">Role Focus</span>
+                <span class="meta-val">Product Intern / Associate Product Manager</span>
+              </li>
+              <li>
+                <span class="meta-key">Location</span>
+                <span class="meta-val">Bengaluru, India</span>
+              </li>
+              <li>
+                <span class="meta-key">Portfolio Repository</span>
+                <a class="inline-link meta-val" href="https://github.com/kiranskk2797/product-management-portfolio" target="_blank" rel="noopener noreferrer">github.com/kiranskk2797/product-management-portfolio</a>
+              </li>
+              <li>
+                <span class="meta-key">Résumé</span>
+                <a class="inline-link meta-val" href="#contact" title="Replace this placeholder link with your résumé PDF URL">Add résumé download URL (placeholder)</a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section section--bordered" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Experience</p>
+            <h2 id="experience-heading" class="section-title">Hands-on internships across product marketing, analytics, and research</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Product Marketing Intern <span class="timeline-org">— Raho Hospitalities</span></h3>
+              <span class="timeline-date">Nov 2025 – Jan 2026 | Coorg / Bengaluru</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Owned product content strategy for 180+ OTA listings across Airbnb, Booking.com, Agoda, and MakeMyTrip.</li>
+              <li>Defined content requirements, prioritised listing improvements, and tracked guest-facing conversion signals.</li>
+              <li>Conducted OTA audits, identified inventory and calendar-sync failures, and coordinated resolution with property and operations teams.</li>
+              <li>Analysed pricing and listing positioning, compared RMS-configured rates with live OTA benchmarks, and surfaced insights for pricing corrections.</li>
+              <li>Defined and monitored listing-health KPIs including accuracy, sync status, and pricing parity.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Data Analyst Intern <span class="timeline-org">— NikhilGuru Consulting Service LLP</span></h3>
+              <span class="timeline-date">Mar 2025 – Oct 2025 | Bengaluru</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Analysed e-commerce and automotive sales datasets using SQL, Excel, and Power BI.</li>
+              <li>Built dashboards and KPI reports used for weekly performance reviews.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Data Analyst Intern <span class="timeline-org">— KultureHire Pvt. Ltd.</span></h3>
+              <span class="timeline-date">Oct 2023 – Feb 2024</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Analysed Gen Z career-aspiration survey data covering 3,181 respondents across 12 countries using Excel, SQL, and Power BI.</li>
+              <li>Findings informed client hiring-product recommendations.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Product Marketing Intern <span class="timeline-org">— MicroVillage Communications Pvt. Ltd.</span></h3>
+              <span class="timeline-date">Jul 2023 – Sep 2023 | Bengaluru</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Supported market research, campaign coordination, and business communication initiatives.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section id="featured-work" class="section section--bordered" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Featured Work</p>
+            <h2 id="featured-heading" class="section-title">Independent capstones, assignments, and interactive prototypes</h2>
+            <p class="section-lead">Every project includes explicit scope labels and an expandable Evidence &amp; Validation Ledger distinguishing researched inputs, proposed metrics, prototypes, and unvalidated concepts.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter featured projects by category">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All <span class="filter-count">(5)</span></button>
+          <button type="button" class="filter-pill" data-filter="execution" aria-pressed="false">Execution &amp; Measurement <span class="filter-count">(1)</span></button>
+          <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI Systems <span class="filter-count">(1)</span></button>
+          <button type="button" class="filter-pill" data-filter="discovery" aria-pressed="false">Discovery &amp; Growth <span class="filter-count">(1)</span></button>
+          <button type="button" class="filter-pill" data-filter="prototypes" aria-pressed="false">Prototypes <span class="filter-count">(2)</span></button>
+        </div>
+
+        <div class="projects-stack" id="projects-list">
+          <!-- 01: Fireflies.ai (ALWAYS FIRST) -->
+          <article class="project-card project-card--flagship reveal" data-category="execution">
+            <div class="project-top">
+              <span class="project-num">01 · FEATURED</span>
+              <div class="badge-group">
+                <span class="badge badge-cat">Product Execution &amp; Measurement</span>
+                <span class="badge badge-scope">Independent PM capstone</span>
+              </div>
+            </div>
+            <h3 class="project-title">Fireflies.ai — From Meeting Commitments to Honest Closure</h3>
+            <p class="project-desc">An independent capstone exploring how meeting participants could confirm ownership, hand work over, and record an explicit outcome for a commitment inside Fireflies Tasks.</p>
+            <ul class="bullet-list">
+              <li>Analysed the commitment-closure problem across cross-functional workflows.</li>
+              <li>Conducted stakeholder interviews across engineering, IT, security, business analysis, and operations.</li>
+              <li>Generated and prioritised product concepts using a RICE-inspired framework.</li>
+              <li>Created a PRD, user stories, functional requirements, edge cases, non-goals, and an interactive prototype.</li>
+              <li>Proposed a 14-day commitment-resolution rate as the north-star metric.</li>
+              <li>The workflow lets suggested owners confirm or decline ownership; a handoff resolves only when accepted by the next owner; silence, blockers, and pending handoffs remain open.</li>
+            </ul>
+
+            <div class="evidence-callout">
+              <span class="evidence-callout-label">Validation Status</span>
+              The 28% baseline and 45% six-month target are proposed assignment inputs to validate, not achieved results. Independent PM capstone — not affiliated with Fireflies.ai.
+            </div>
+
+            <details class="ledger">
+              <summary>Evidence &amp; Validation Ledger</summary>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Researched</span>
+                  <p class="ledger-cell-val">Stakeholder interviews across engineering, IT, security, business analysis, and operations.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Built / Documented</span>
+                  <p class="ledger-cell-val">RICE-inspired prioritisation, PRD, user stories, edge cases, non-goals, and interactive prototype.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Proposed Metrics (Unvalidated)</span>
+                  <p class="ledger-cell-val">14-day commitment-resolution rate; 28% baseline and 45% six-month target are assignment inputs to validate.</p>
+                </div>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="resource-link" href="04-prds-and-execution/fireflies-commitments/README.md">Portfolio case study <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="04-prds-and-execution/fireflies-commitments/presentation.pdf">Presentation (PDF) <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://github.com/kiranskk2797/Fireflies-ai-capstone" target="_blank" rel="noopener noreferrer">Prototype repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- 02: AI Support Ops Assistant -->
+          <article class="project-card reveal" data-category="ai">
+            <div class="project-top">
+              <span class="project-num">02</span>
+              <div class="badge-group">
+                <span class="badge badge-cat">AI Systems / B2B SaaS Workflow Design</span>
+                <span class="badge badge-scope">Assignment build using synthetic data</span>
+              </div>
+            </div>
+            <h3 class="project-title">AI Support Ops Assistant</h3>
+            <p class="project-desc">An AI support-operations assignment for a fictional SaaS company, Tidepool. The project maps support workflows to bounded AI skills, read-only agents, or deterministic automation.</p>
+            <ul class="bullet-list">
+              <li>Evaluated five support workflows and classified them as AI skills, agents, or neither.</li>
+              <li>Designed three bounded skills: ticket triage, policy-safe reply drafting, and QA grading.</li>
+              <li>Defined two read-only agents: retention briefing and bug triage.</li>
+              <li>Built Python validation scripts and independently tested all five components on synthetic datasets.</li>
+            </ul>
+
+            <div class="evidence-callout">
+              <span class="evidence-callout-label">Validation Status</span>
+              No orchestrator, end-to-end pipeline, or live integrations were built. Assignment build evaluated on synthetic datasets for a fictional SaaS company (Tidepool).
+            </div>
+
+            <details class="ledger">
+              <summary>Evidence &amp; Validation Ledger</summary>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Designed</span>
+                  <p class="ledger-cell-val">5 workflow classifications: 3 bounded skills and 2 read-only agents.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Tested</span>
+                  <p class="ledger-cell-val">Python validation scripts run independently across all 5 components on synthetic datasets.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Not Built</span>
+                  <p class="ledger-cell-val">No orchestrator, end-to-end pipeline, or live integrations.</p>
+                </div>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="resource-link" href="07-additional-case-studies/ai-support-ops-assistant.pdf">Report (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- 03: Zepto -->
+          <article class="project-card reveal" data-category="discovery">
+            <div class="project-top">
+              <span class="project-num">03</span>
+              <div class="badge-group">
+                <span class="badge badge-cat">Product Discovery &amp; Growth</span>
+                <span class="badge badge-scope">Independent case study</span>
+              </div>
+            </div>
+            <h3 class="project-title">Zepto — Increasing Average Order Value</h3>
+            <p class="project-desc">An independent product-growth case study exploring whether an optional pack-size upgrade could help mission-driven customers consolidate purchases while protecting checkout experience.</p>
+            <ul class="bullet-list">
+              <li>Product problem framing and solution hypothesis.</li>
+              <li>RICE-style prioritisation.</li>
+              <li>Proposed experiment design, success metrics, and guardrails.</li>
+              <li>Interactive prototype of the customer journey.</li>
+            </ul>
+
+            <div class="evidence-callout">
+              <span class="evidence-callout-label">Validation Status</span>
+              Not affiliated with Zepto, not implemented, and not experimentally validated.
+            </div>
+
+            <details class="ledger">
+              <summary>Evidence &amp; Validation Ledger</summary>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Hypothesis &amp; Framing</span>
+                  <p class="ledger-cell-val">Optional pack-size upgrade for mission-driven purchase consolidation with checkout guardrails.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Artefacts</span>
+                  <p class="ledger-cell-val">RICE-style prioritisation, proposed experiment design, and interactive customer-journey prototype.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Validation Status</span>
+                  <p class="ledger-cell-val">Unvalidated concept — not affiliated with Zepto and not implemented.</p>
+                </div>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="resource-link" href="01-product-discovery/zepto-aov/README.md">Case study <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://claude.ai/artifact/2EwH44Rsbb6oZ3qg6sNW1Q" target="_blank" rel="noopener noreferrer">Prototype <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- 04: Vijaya Stays -->
+          <article class="project-card reveal" data-category="prototypes">
+            <div class="project-top">
+              <span class="project-num">04</span>
+              <div class="badge-group">
+                <span class="badge badge-cat">Product Prototype</span>
+                <span class="badge badge-scope">Frontend assignment prototype</span>
+              </div>
+            </div>
+            <h3 class="project-title">Vijaya Stays — Planning a Trip to Hampi</h3>
+            <p class="project-desc">A hospitality-discovery prototype that helps travellers browse stays, filter options, explore nearby attractions, save a shortlist, and build a trip plan using sample data.</p>
+            <ul class="bullet-list">
+              <li>Built with React, Vite, Tailwind CSS, and JavaScript.</li>
+              <li>Property discovery, search, filters, attraction discovery, and reusable UI components.</li>
+            </ul>
+
+            <div class="evidence-callout">
+              <span class="evidence-callout-label">Validation Status</span>
+              Frontend assignment prototype built with sample data. Commercial launch, user validation, and business impact are not established.
+            </div>
+
+            <details class="ledger">
+              <summary>Evidence &amp; Validation Ledger</summary>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Prototyped</span>
+                  <p class="ledger-cell-val">Stay discovery, search, filters, nearby attractions, shortlist saving, and trip planning.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Stack</span>
+                  <p class="ledger-cell-val">React, Vite, Tailwind CSS, and JavaScript using sample data.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Not Established</span>
+                  <p class="ledger-cell-val">Commercial launch, user validation, and business impact.</p>
+                </div>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="resource-link" href="06-prototypes/vijaya-stays/README.md">Case study <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://vijaya-stays.vercel.app/" target="_blank" rel="noopener noreferrer">Live prototype <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://github.com/kiranskk2797/vijaya-stays" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- 05: ProGylls -->
+          <article class="project-card reveal" data-category="prototypes">
+            <div class="project-top">
+              <span class="project-num">05</span>
+              <div class="badge-group">
+                <span class="badge badge-cat">Learning Product / Interactive Prototype</span>
+                <span class="badge badge-scope">Local pilot</span>
+              </div>
+            </div>
+            <h3 class="project-title">ProGylls — Learning Product Management Through Practice</h3>
+            <p class="project-desc">A local pilot that helps aspiring product managers learn through concise pre-reads, drills, case exercises, retry flows, self-assessment, XP, and progress tracking.</p>
+            <ul class="bullet-list">
+              <li>Guided learning journey from onboarding and skill selection through practice and progress.</li>
+              <li>Current case uses a fictional Swiggy checkout price-shock scenario.</li>
+            </ul>
+
+            <div class="evidence-callout">
+              <span class="evidence-callout-label">Validation Status</span>
+              Local pilot. Learner research, usability validation, and learning outcomes are not yet established.
+            </div>
+
+            <details class="ledger">
+              <summary>Evidence &amp; Validation Ledger</summary>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Built in Local Pilot</span>
+                  <p class="ledger-cell-val">Onboarding, skill selection, pre-reads, drills, retry flows, self-assessment, XP, and progress tracking.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Current Scenario</span>
+                  <p class="ledger-cell-val">Fictional Swiggy checkout price-shock scenario.</p>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Not Yet Established</span>
+                  <p class="ledger-cell-val">Learner research, usability validation, and learning outcomes.</p>
+                </div>
+              </div>
+            </details>
+
+            <div class="project-links">
+              <a class="resource-link" href="06-prototypes/progylls/README.md">Case study <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://github.com/kiranskk2797/progylls" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+              <a class="resource-link" href="https://github.com/kiranskk2797/progylls/blob/main/docs/CURRICULUM.md" target="_blank" rel="noopener noreferrer">Curriculum <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Case Studies Section -->
+    <section id="case-studies" class="section section--bordered" aria-labelledby="case-studies-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Additional Case Studies</p>
+            <h2 id="case-studies-heading" class="section-title">Portfolio reports and independent assignments</h2>
+            <p class="section-lead">Standalone strategy, funnel, system-design, and UX assignments. Company names refer strictly to case-study subjects, not employment.</p>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <a class="case-card reveal" href="07-additional-case-studies/ai-customer-operations-platform.pdf">
+            <div class="case-card-top">
+              <span class="case-index">01</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">AI Customer Operations Platform — B2B Product Strategy</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/airbnb-india-product-led-growth-strategy.pdf">
+            <div class="case-card-top">
+              <span class="case-index">02</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">Product-Led Growth Strategy for Airbnb in India</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/zomato-funnel-optimisation-and-retention.pdf">
+            <div class="case-card-top">
+              <span class="case-index">03</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">Zomato — Funnel Optimisation and Retention Strategy</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/quickbite-product-and-system-design.pdf">
+            <div class="case-card-top">
+              <span class="case-index">04</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">QuickBite — Product and System Design</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/pulsereel-content-detection-and-response.pdf">
+            <div class="case-card-top">
+              <span class="case-index">05</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">PulseReel — Fast-Mobilising Content Detection and Response</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/uber-find-my-ride.pdf">
+            <div class="case-card-top">
+              <span class="case-index">06</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">Uber Find My Ride</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/ux-evaluation-and-redesign.pdf">
+            <div class="case-card-top">
+              <span class="case-index">07</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">UX Evaluation and Redesign — Improving Digital User Flows</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/nykaa-product-assignment.pdf">
+            <div class="case-card-top">
+              <span class="case-index">08</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">Nykaa Product Assignment</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="case-card reveal" href="07-additional-case-studies/vitafit-effective-communication.pdf">
+            <div class="case-card-top">
+              <span class="case-index">09</span>
+              <span class="case-tag">PDF Report</span>
+            </div>
+            <h3 class="case-title">VitaFit — Effective Communication Assignment</h3>
+            <span class="case-open">Open PDF <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Approach Section (Distinctive Dark Forest Green) -->
+    <section id="approach" class="approach-section" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Product Approach</p>
+            <h2 id="approach-heading" class="section-title">How I structure product decisions</h2>
+          </div>
+        </div>
+
+        <ol class="approach-grid">
+          <li class="approach-card reveal">
+            <span class="approach-num" aria-hidden="true">01</span>
+            <p>Frame the user problem and context.</p>
+          </li>
+          <li class="approach-card reveal">
+            <span class="approach-num" aria-hidden="true">02</span>
+            <p>Research behaviours, needs, and constraints.</p>
+          </li>
+          <li class="approach-card reveal">
+            <span class="approach-num" aria-hidden="true">03</span>
+            <p>Explore and prioritise opportunities with documented reasoning.</p>
+          </li>
+          <li class="approach-card reveal">
+            <span class="approach-num" aria-hidden="true">04</span>
+            <p>Define success metrics, guardrails, and what needs validation.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Skills</p>
+            <h2 id="skills-heading" class="section-title">Product craft and analytical toolkit</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card reveal">
+            <h3 class="panel-heading">Product</h3>
+            <ul class="skill-list">
+              <li>Product Discovery</li>
+              <li>User Research</li>
+              <li>Stakeholder Interviews</li>
+              <li>Problem Framing</li>
+              <li>PRDs</li>
+              <li>RICE Prioritisation</li>
+              <li>User Journeys</li>
+              <li>KPI and Metrics Definition</li>
+              <li>UX Evaluation</li>
+              <li>Prototyping</li>
+            </ul>
+          </div>
+
+          <div class="panel-card reveal">
+            <h3 class="panel-heading">Data and tools</h3>
+            <ul class="skill-list">
+              <li>SQL</li>
+              <li>Python</li>
+              <li>Advanced Excel</li>
+              <li>Power BI</li>
+              <li>Tableau</li>
+              <li>React / Vite</li>
+              <li>Git</li>
+              <li>GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certification Section -->
+    <section id="education" class="section section--bordered" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="eyebrow">Education &amp; Certification</p>
+            <h2 id="education-heading" class="section-title">Academic foundation and product management certification</h2>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card reveal">
+            <p class="edu-label">Education</p>
+            <div class="edu-entry">
+              <h3 class="edu-title">MBA — Marketing &amp; Logistics / Supply Chain Management</h3>
+              <p class="edu-meta">Acharya Bangalore Business School, Bangalore University | 2021 – 2023</p>
+            </div>
+            <div class="edu-entry">
+              <h3 class="edu-title">B.E. — Civil Engineering</h3>
+              <p class="edu-meta">Government S.K.S.J. Technological Institute, VTU | 2015 – 2021</p>
+            </div>
+          </div>
+
+          <div class="panel-card reveal">
+            <p class="edu-label">Certification</p>
+            <div class="edu-entry">
+              <h3 class="edu-title">AI-First Product Management Launchpad — Airtribe</h3>
+              <p class="edu-meta">2026</p>
+              <div class="cert-action">
+                <a class="resource-link" href="https://www.airtribe.live/product-management/certificate/2J7W6QCKI5WB" target="_blank" rel="noopener noreferrer">View certificate <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" aria-labelledby="contact-heading" style="padding-top: 0;">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-heading" class="contact-title">Let’s discuss thoughtful product problems.</h2>
+            <p class="contact-copy">I’m interested in Product Intern, Associate Product Manager, and early-career product opportunities.</p>
+            <div class="btn-row">
+              <a class="btn btn-lime" href="mailto:kiranskk921@gmail.com">Email Kirankumar</a>
+              <a class="btn btn-ghost-light" href="https://www.linkedin.com/in/kirankumar-s-b3ab12228" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-ghost-light" href="https://github.com/kiranskk2797" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <div>
+              <span class="contact-row-label">Email</span>
+              <div class="contact-row-value">
+                <a href="mailto:kiranskk921@gmail.com">kiranskk921@gmail.com</a>
+                <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="kiranskk921@gmail.com" aria-label="Copy email address kiranskk921@gmail.com">Copy</button>
+              </div>
+            </div>
+            <div>
+              <span class="contact-row-label">Phone</span>
+              <div class="contact-row-value">
+                <a href="tel:+919481109413">+91 9481109413</a>
+              </div>
+            </div>
+            <div>
+              <span class="contact-row-label">Location</span>
+              <div class="contact-row-value">
+                <span>Bengaluru, India</span>
+              </div>
+            </div>
+            <div>
+              <span class="contact-row-label">Portfolio Repository</span>
+              <div class="contact-row-value">
+                <a href="https://github.com/kiranskk2797/product-management-portfolio" target="_blank" rel="noopener noreferrer">github.com/kiranskk2797/product-management-portfolio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">Independent case studies, portfolio assignments, and prototypes. Proposed concepts, targets, and illustrative metrics should not be interpreted as verified company results.</p>
+      <p class="footer-meta">Kirankumar S · Bengaluru, India</p>
+    </div>
+  </footer>
+
+  <!-- Live Copy Confirmation Toast -->
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">Email copied: kiranskk921@gmail.com</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. Progressive Scroll-Reveal Animations (Respects prefers-reduced-motion)
+         ----------------------------------------------------------------------- */
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+      if (!prefersReduced && 'IntersectionObserver' in window && revealNodes.length) {
+        document.documentElement.classList.add('js-ready');
+        var revealObserver = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+        );
+
+        revealNodes.forEach(function (node) {
+          revealObserver.observe(node);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         2. Scroll-Spy Active Navigation Highlighting
+         ----------------------------------------------------------------------- */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+      var trackedSections = navLinks
+        .map(function (link) {
+          var targetId = link.getAttribute('href');
+          return targetId && targetId.charAt(0) === '#' ? document.querySelector(targetId) : null;
+        })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        var spyObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var activeHref = '#' + entry.target.id;
+              navLinks.forEach(function (link) {
+                var isMatch = link.getAttribute('href') === activeHref;
+                link.classList.toggle('is-active', isMatch);
+                if (isMatch) {
+                  link.setAttribute('aria-current', 'location');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+              });
+            });
+          },
+          { rootMargin: '-22% 0px -62% 0px', threshold: 0 }
+        );
+
+        trackedSections.forEach(function (section) {
+          spyObserver.observe(section);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         3. Interactive Category Filter Pills in Featured Work
+         ----------------------------------------------------------------------- */
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var projectCards = Array.prototype.slice.call(document.querySelectorAll('#projects-list .project-card'));
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          projectCards.forEach(function (card) {
+            var category = card.getAttribute('data-category');
+            var shouldShow = selected === 'all' || category === selected;
+            card.hidden = !shouldShow;
+            if (shouldShow) {
+              card.classList.add('is-visible');
+            }
+          });
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         4. Copy Email with Live Toast Feedback (iframe-safe fallback)
+         ----------------------------------------------------------------------- */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var toastEl = document.getElementById('copy-toast');
+      var toastTimer = null;
+
+      function showCopySuccess() {
+        if (copyBtn) {
+          copyBtn.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+        }
+        if (toastEl) {
+          toastEl.classList.add('is-shown');
+        }
+        if (toastTimer) {
+          window.clearTimeout(toastTimer);
+        }
+        toastTimer = window.setTimeout(function () {
+          if (copyBtn) {
+            copyBtn.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
+          }
+          if (toastEl) {
+            toastEl.classList.remove('is-shown');
+          }
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          var ok = document.execCommand('copy');
+          if (ok) showCopySuccess();
+        } catch (err) {
+          // Silently ignore if clipboard is blocked by browser policy
+        }
+        document.body.removeChild(textarea);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          if (!email) return;
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(
+              function () {
+                showCopySuccess();
+              },
+              function () {
+                fallbackCopy(email);
+              }
+            );
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
